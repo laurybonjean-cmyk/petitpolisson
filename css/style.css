@@ -1,0 +1,203 @@
+/* Petit Polisson, vestiaire brodé */
+@font-face {
+  font-family: "Salks";
+  src: url("../assets/fonts/salks.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --bleu: #9ED2EA;
+  --creme: #FAF1DE;
+  --beige: #EADCD0;
+  --cacao: #301918;
+  --jaune: #F6CE7C;
+  --fond: #FFFDF8;
+  --marge: clamp(20px, 5.5vw, 80px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--cacao);
+  font: 17px/1.55 Roboto, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: var(--cacao); }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 3px solid #1F5C7A; outline-offset: 3px; }
+
+.evitement { position: absolute; left: -999px; top: 8px; background: var(--cacao); color: var(--creme); padding: 10px 16px; z-index: 10; }
+.evitement:focus { left: 8px; }
+
+/* Titres en Salks (police sans accents : les titres sont écrits sans accent) */
+.titre {
+  margin: 0;
+  font-family: "Salks", sans-serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: 1.02;
+  text-align: center;
+}
+.titre--xl { font-size: clamp(54px, 7vw, 100px); line-height: .96; text-align: left; }
+.titre--l { font-size: clamp(44px, 5vw, 72px); text-align: left; }
+.titre--g { text-align: left; }
+.titre--m { font-size: clamp(36px, 3.8vw, 54px); text-align: left; }
+.titre--s { font-size: 36px; text-align: left; }
+
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 30px;
+  border: 0; border-radius: 26px;
+  background: var(--cacao); color: var(--creme);
+  font: 500 16px Roboto, sans-serif; text-decoration: none; cursor: pointer;
+  transition: transform .2s ease, background .2s ease;
+}
+.bouton:hover { text-decoration: none; background: #4a2a28; transform: translateY(-2px); }
+
+/* En-tête */
+.bandeau { background: var(--bleu); text-align: center; padding: 11px 20px; font-size: 15px; font-weight: 500; }
+.entete {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--beige);
+  padding: 18px var(--marge);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px 32px;
+}
+.entete__logo img { width: 212px; height: auto; }
+.menu { display: flex; gap: clamp(16px, 2.4vw, 34px); font-size: 16px; font-weight: 500; }
+.menu a, .panier { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.panier { gap: 8px; font-size: 16px; font-weight: 500; }
+.burger { display: none; }
+
+/* Ouverture */
+.hero { background: var(--beige); display: flex; flex-wrap: wrap; align-items: center; }
+.hero__img {
+  flex: 1 1 340px; min-width: 0; max-width: 680px;
+  height: clamp(480px, 52vw, 760px); object-fit: cover; object-position: 50% 12%;
+}
+.hero__texte {
+  flex: 1 1 340px; min-width: 0; padding: 48px var(--marge);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 26px;
+}
+.hero__texte p { margin: 0; max-width: 430px; font-size: 20px; line-height: 1.5; }
+@media (min-width: 800px) {
+  .hero__img { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+}
+
+/* Sections */
+.section { padding: clamp(64px, 8vw, 112px) var(--marge); display: flex; flex-direction: column; gap: clamp(32px, 4vw, 52px); }
+.categories { display: flex; flex-wrap: wrap; gap: 28px; }
+.categorie { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 18px; text-decoration: none; }
+.categorie img { width: 100%; aspect-ratio: 10 / 11; object-fit: cover; transition: transform .4s ease; }
+.categorie:hover img { transform: scale(1.02); }
+.categorie span { font-family: "Salks", sans-serif; font-size: 30px; line-height: 1; text-align: center; }
+
+/* Atelier de broderie */
+.atelier { background: var(--bleu); display: flex; flex-wrap: wrap; }
+.atelier__visuel { flex: 1 1 340px; min-width: 0; background: #ECECEC; display: flex; align-items: center; justify-content: center; }
+.apercu { position: relative; width: 100%; max-width: 720px; container-type: inline-size; }
+.apercu img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.apercu__nom {
+  position: absolute; left: 0; right: 0; top: 44%; transform: translateY(-50%);
+  text-align: center; white-space: nowrap; line-height: 1;
+  font-family: "Salks", sans-serif; font-size: 11cqw; color: var(--creme);
+  text-shadow: 0 .025em .02em rgba(30,15,10,.38), 0 -.012em 0 rgba(255,255,255,.25);
+  transition: color .2s ease;
+}
+.atelier__reglages {
+  flex: 1 1 340px; min-width: 0; padding: clamp(48px, 6vw, 88px) var(--marge);
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 26px;
+}
+.champ { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.champ label, .champ legend { font-size: 16px; font-weight: 500; padding: 0; margin-bottom: 10px; }
+.champ label { margin-bottom: 0; }
+#prenom {
+  width: 100%; max-width: 420px; height: 58px; padding: 0 22px;
+  border: 2px solid var(--cacao); border-radius: 29px; background: var(--fond); color: var(--cacao);
+  font: 20px Roboto, sans-serif;
+}
+.choix { display: flex; flex-wrap: wrap; gap: 12px; }
+.couleurs { display: flex; flex-wrap: wrap; gap: 26px 48px; }
+.pastille-texte {
+  min-height: 46px; padding: 0 24px; border: 2px solid var(--cacao); border-radius: 23px;
+  background: transparent; color: var(--cacao); font: 500 16px Roboto, sans-serif; cursor: pointer;
+}
+.pastille-texte[aria-pressed="true"] { background: var(--cacao); color: var(--creme); }
+.pastille {
+  width: 46px; height: 46px; padding: 0; border-radius: 50%;
+  border: 2px solid var(--creme); background: var(--c); cursor: pointer;
+  outline: 0 solid transparent; outline-offset: 0;
+}
+.pastille[aria-pressed="true"] { outline: 3px solid var(--cacao); }
+
+/* Produits */
+.produits { display: flex; flex-wrap: wrap; gap: 36px clamp(14px, 1.7vw, 24px); }
+.produit { flex: 1 1 150px; min-width: 0; display: flex; flex-direction: column; gap: 4px; text-decoration: none; font-size: 16px; line-height: 1.4; }
+.produit img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #ECECEC; margin-bottom: 10px; }
+.produit strong { font-weight: 500; }
+
+/* Cadeau */
+.cadeau { padding: clamp(28px, 5vw, 72px); background: #FDFAE7 url("../assets/img/carreaux.svg") center / 1600px 1400px repeat; }
+.cadeau__carte { max-width: 1180px; margin: 0 auto; background: var(--fond); display: flex; flex-wrap: wrap; }
+.cadeau__carte img { flex: 1 1 320px; min-width: 0; min-height: 320px; object-fit: cover; }
+.cadeau__texte { flex: 1 1 320px; min-width: 0; padding: clamp(32px, 4.5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 20px; }
+.cadeau__texte p { margin: 0; line-height: 1.6; }
+
+/* Raisons */
+.raisons { display: flex; flex-wrap: wrap; gap: 44px 28px; justify-content: center; }
+.raison { flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.raison h3 { margin: 0; font-size: 20px; font-weight: 500; }
+.raison p { margin: 0; max-width: 300px; }
+
+/* Histoire */
+.histoire { background: var(--creme); padding: clamp(56px, 7vw, 96px) var(--marge); display: flex; flex-wrap: wrap; align-items: center; gap: 40px clamp(32px, 5vw, 80px); }
+.histoire img { flex: 1.4 1 340px; min-width: 0; width: 100%; height: auto; mix-blend-mode: multiply; }
+.histoire__texte { flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.histoire__texte p { margin: 0; line-height: 1.6; }
+
+/* Pied de page */
+.pied { background: var(--bleu); padding: clamp(48px, 6vw, 80px) var(--marge) 32px; display: flex; flex-direction: column; gap: 48px; }
+.pied__haut { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px 56px; font-size: 16px; }
+.pied__liens { display: flex; flex-direction: column; }
+.pied__liens a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; }
+.lettre { flex: 0 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.lettre__ligne { display: flex; flex-wrap: wrap; gap: 10px; }
+.lettre input {
+  flex: 1 1 200px; min-width: 0; height: 52px; padding: 0 20px;
+  border: 2px solid var(--cacao); border-radius: 26px; background: var(--fond); color: var(--cacao); font: 16px Roboto, sans-serif;
+}
+.lettre__merci { margin: 0; font-weight: 500; }
+.pied__bas { border-top: 2px dashed var(--cacao); padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 15px; }
+
+/* Apparition douce au défilement */
+.reveler { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveler.visible { opacity: 1; transform: none; }
+
+/* Mobile */
+@media (max-width: 860px) {
+  .burger {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 46px; height: 46px; padding: 0 11px; margin-left: auto;
+    border: 0; background: transparent; cursor: pointer;
+  }
+  .burger span { height: 2px; background: var(--cacao); border-radius: 2px; transition: transform .25s ease, opacity .25s ease; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .menu {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; gap: 0; padding: 8px var(--marge) 20px;
+    background: var(--beige); font-size: 18px;
+    display: none;
+  }
+  .menu.ouvert { display: flex; }
+  .panier span { display: none; }
+  .entete__logo img { width: 170px; }
+  .categorie img { aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveler { opacity: 1; transform: none; transition: none; }
+}
